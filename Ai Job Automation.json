@@ -1,0 +1,2952 @@
+{
+  "name": "Automated Job Advert Jawad",
+  "nodes": [
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "={{$json.prompt}}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
+      "position": [
+        -672,
+        176
+      ],
+      "id": "29d10bf7-9634-4888-8fad-62e382ca4ec6",
+      "name": "AI Job Ad Generator",
+      "credentials": {
+        "openAiApi": {
+          "id": "5qYrzR0qioEqeRjr",
+          "name": "dated3:11/12/25"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v23.0",
+        "node": "me",
+        "edge": "Feed",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "message",
+                "value": "={{ $json.output[0].content[0].text }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        5216,
+        176
+      ],
+      "id": "8712e7f3-aec3-4a69-b8bc-1d849d3876e4",
+      "name": "Facebook Graph API",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "KfK9eCPV2aBJfkHL",
+          "name": "Facebook Graph account 6"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -2496,
+        -160
+      ],
+      "id": "b2afbf65-b642-43b8-913f-2fb4ef176214",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1072,
+        -16
+      ],
+      "id": "853038b8-a493-4494-9828-55c06e71a5c7",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1wDLK7OcgJQKXwk0boJH8wft6lYN2_IkA5q0aB7C_AQQ",
+          "mode": "list",
+          "cachedResultName": "Job Post Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wDLK7OcgJQKXwk0boJH8wft6lYN2_IkA5q0aB7C_AQQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wDLK7OcgJQKXwk0boJH8wft6lYN2_IkA5q0aB7C_AQQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Post on Facebook": "={{ $json.fb_success }}",
+            "Advert URL": "={{ $json.advertUrl }}",
+            "Post on LinkedIn": "={{ $json.linkedin_success }}"
+          },
+          "matchingColumns": [
+            "Advert URL"
+          ],
+          "schema": [
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Advert Created By",
+              "displayName": "Advert Created By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date Created",
+              "displayName": "Date Created",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Last Posted Date",
+              "displayName": "Last Posted Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Times Posted",
+              "displayName": "Times Posted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Post on JobsinED",
+              "displayName": "Post on JobsinED",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Post on CV-Library",
+              "displayName": "Post on CV-Library",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Post on Find a Job",
+              "displayName": "Post on Find a Job",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Post on LinkedIn",
+              "displayName": "Post on LinkedIn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Post on Facebook",
+              "displayName": "Post on Facebook",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Post Success (Y/N)",
+              "displayName": "Post Success (Y/N)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Posting Error Type",
+              "displayName": "Posting Error Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Failed Platform(s)",
+              "displayName": "Failed Platform(s)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Error Timestamp",
+              "displayName": "Error Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Retry Status",
+              "displayName": "Retry Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Automation Log URL",
+              "displayName": "Automation Log URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Advert URL",
+              "displayName": "Advert URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Applications Received",
+              "displayName": "Applications Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Notes / Comments",
+              "displayName": "Notes / Comments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        6528,
+        224
+      ],
+      "id": "b043a22d-2250-4a9a-8907-218b3d58be45",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4hHlhXA6e1DqOMap",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const textContent = $input.first().json.output[0].content[0].text;\nconst cleanedText = textContent\n  .replace(/```json\\n?/g, '') \n  .replace(/```/g, '')  \n  .trim();                   \nconst parsedData = JSON.parse(cleanedText);\nconst postalCode = parsedData.postal_code;\nconst job = items[1].json;\nlet title = (job.title).trim();\nlet description = (job.content).trim();\n// let postcode = job.location; //\nconst ADD_SALARY = true;\nlet salaryBlock = \"\";\nlet salaryPeriodId = \"1\"; // Default: Per Year (id=\"1\")\n\nif (ADD_SALARY && job.salary) {\n    const salaryText = job.salary.toString().trim();\n    // Clean the salary string — keep numbers and possible range\n    let cleanText = salaryText\n        .replace(/£/g, '')\n        .replace(/,/g, '')\n        .replace(/per\\s*annum|pa|p\\.a\\.?|yearly?|pro.?rata|circa|approx\\.?|around|up to|from|btw\\.?|ca?\\.?|starting|between/gi, '')\n        .replace(/[-–—–]/g, '-') // normalize dashes\n        .replace(/\\s+/g, ' ')\n        .trim();\n\n    const numbers = cleanText.match(/\\d+(\\.\\d+)?/g)?.map(n => parseFloat(n)) || [];\n\n    if (numbers.length > 0) {\n        const payFreq = (job.pay_freq || '').toString().trim().toLowerCase();\n\n        // Set period: day → 6, year/annual → 1, default to year\n        if (payFreq === 'day') {\n            salaryPeriodId = \"6\"; // Daily\n        } else if (payFreq === 'year' || payFreq === 'annual' || payFreq === '') {\n            salaryPeriodId = \"1\"; // Per Year\n        } else {\n            // If unknown freq, skip salary block\n            salaryBlock = \"\";\n        }\n\n        if (salaryPeriodId === \"1\" || salaryPeriodId === \"6\") {\n            let minSalary, maxSalary;\n\n            if (numbers.length >= 2) {\n                // Assume range: take lowest and highest\n                minSalary = Math.min(...numbers);\n                maxSalary = Math.max(...numbers);\n            } else {\n                // Single value → use as both min and max (or slight range for safety)\n                minSalary = numbers[0];\n                maxSalary = numbers[0];\n            }\n\n            salaryBlock = `<Salary>\n  <Min>${minSalary.toFixed(2)}</Min>\n  <Max>${maxSalary.toFixed(2)}</Max>\n  <Frequency id=\"${salaryPeriodId}\" />\n</Salary>`;\n        }\n    }\n}\n\nconst vacancyCategoryId = \"27\";\nconst payFreq = ($input.first().json.pay_freq || '').toString().trim().toLowerCase();\nconst vacancyTypeId = payFreq === 'day' ? '3' : '1';\nconst vacancyStatusId = /part.time|part.time/i.test(description) ? \"2\" : \"1\"; // 1=Full, 2=Part\nconst vacancyRemoteId = \"1\";\nconst today = new Date().toISOString().slice(2, 10).replace(/-/g, \"\"); // YYMMDD\nconst cleanTitle = title.replace(/[^A-Za-z0-9]/g, \"\").substring(0, 15).toUpperCase();\nconst randomNum = String(Math.floor(Math.random() * 9999)).padStart(4, \"0\");\nconst refCode = `${cleanTitle}-${today}-${randomNum}`.substring(0, 50);\n\nfunction escapeXml(str) {\n    if (!str) return \"\";\n    return String(str)\n        .replace(/&/g, \"&amp;\")\n        .replace(/</g, \"&lt;\")\n        .replace(/>/g, \"&gt;\")\n        .replace(/\"/g, \"&quot;\")\n        .replace(/'/g, \"&apos;\");\n}\n\n// ──────────────────────────────────────────────────────────────\n// 7. Build the final XML – 100% compliant with the spec\nconst xml = `<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Vacancies>\n  <Vacancy vacancyRefCode=\"${refCode}\">\n    <Title>${escapeXml(title.substring(0, 100))}</Title>\n    <Description>${escapeXml(description.substring(0, 65000))}</Description>\n   \n    <Location>\n      <PostalCode>${postalCode}</PostalCode>\n    </Location>\n   \n    ${salaryBlock}\n   \n    <VacancyCategory id=\"${vacancyCategoryId}\" />\n    <VacancyType id=\"${vacancyTypeId}\" />\n    <VacancyStatus id=\"${vacancyStatusId}\" />\n    <VacancyRemote id=\"${vacancyRemoteId}\" />\n   <Contact>\n     <Email>\n       jobs@jobsined.co.uk\n     </Email>\n   </Contact>\n    <ApplyMethod id=\"2\" />\n    <ApplyUrl>https://www.jobsined.co.uk/?post_type=jobs</ApplyUrl>\n  </Vacancy>\n</Vacancies>`.trim();\n\nconst filename = `FAJ_${refCode}.xml`;\nreturn [{\n    json: {\n        xmlContent: xml,\n        filename: filename,\n        vacancyRefCode: refCode,\n        debug: {\n            title,\n            postalCode,\n            salaryBlock: salaryBlock,\n            category: \"Education & Childcare Jobs (ID 27)\",\n            type: payFreq === 'day' ? \"Temporary (ID 3)\" : \"Permanent (ID 1)\"\n        }\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2992,
+        -112
+      ],
+      "id": "c5013a8a-f117-4dc0-a27c-04413d2d4364",
+      "name": "build faj xml"
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.map(item => ({\n  json: item.json,\n  binary: {\n    data: {\n      data: Buffer.from(item.json.xmlContent, 'utf-8').toString('base64'),\n      fileName: item.json.filename,\n      mimeType: 'application/xml'\n    }\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3440,
+        -112
+      ],
+      "id": "3c22d84d-85bb-4503-8b2d-a074218374a3",
+      "name": "convert to bin"
+    },
+    {
+      "parameters": {
+        "protocol": "sftp",
+        "operation": "upload",
+        "path": "=/Inbound/{{ $json.filename }}"
+      },
+      "type": "n8n-nodes-base.ftp",
+      "typeVersion": 1,
+      "position": [
+        3648,
+        -112
+      ],
+      "id": "7ef66f80-429e-403c-b64a-cd320378c598",
+      "name": "FTP",
+      "credentials": {
+        "sftp": {
+          "id": "DTmBUkBaFNYhi6st",
+          "name": "FTP account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "51aa313b-b046-44bc-adb4-3458f0ee0a4e",
+              "name": "Post on Find a Job",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3840,
+        -112
+      ],
+      "id": "ed6150d9-a0cf-4142-a205-5df64eb8ee36",
+      "name": "faj success"
+    },
+    {
+      "parameters": {
+        "postAs": "organization",
+        "organization": "105100585",
+        "text": "={{ $json.output[0].content[0].text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        5216,
+        352
+      ],
+      "id": "a99eb568-734b-46f1-822d-68c8fe0dfd8d",
+      "name": "Create a post1",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "LPSL2K0yIaBdiKWt",
+          "name": "LinkedIn account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst TODAY = new Date();\n// Random \"Apply by\" date: 7–30 days from today (inclusive)\nconst randomDays = Math.floor(Math.random() * (30 - 7 + 1)) + 7; // 7 to 30\nconst APPLY_BY_DATE = new Date(TODAY);\nAPPLY_BY_DATE.setDate(TODAY.getDate() + randomDays);\nconst APPLY_BY = APPLY_BY_DATE.toISOString().split('T')[0]; // YYYY-MM-DD\n\nreturn items.map(item => {\n    const d = item.json;\n    const rawContent = d.content;\n    const jobTitle = d.title;\n    const salary = d.salary;\n    const howToApply = d.howtoapply;\n    const location = d.location;\n    const src_col = d.source_column;\n    const yoast_title = d.originalTitle;\n    const yoast_desc = d.excerpt;\n\n    // Start date detection (fallback)\n    const startMatch = rawContent.match(/(?:Start Date|Start)[:\\s]*([A-Za-z]+(?:\\s+\\d{4})?|ASAP|Immediate|January|September)/i);\n    const startDate = \"ASAP\"; // fallback\n\n\n    const headline = `${jobTitle}`;\n\n    let html = ``;\n   \n  html += `\\n\\n`;\n\n    let inList = false;\n    let introDone = false;\n    const lines = rawContent.split(\"\\n\");\n\n    for (let originalLine of lines) {\n        let line = originalLine.trim();\n\n        if (\n            /^(Job\\s+Title|Salary|Location|Start\\s+Date|Reference|Seize\\s+this)/i.test(line) ||\n            /^\\*\\*(Job\\s+Title|Salary|Location|Start\\s+Date|Reference)/i.test(originalLine)\n        ) {\n            continue;\n        }\n\n        const headingMatch = line.match(/\\*\\*(.+?)\\*\\*\\s*[:\\-]?/) || line.match(/^([A-Z][\\w\\s&,()'’-]+?):\\s*$/);\n        if (headingMatch) {\n            const heading = headingMatch[1].replace(/\\*\\*/g, '').trim();\n            if (inList) { html += \"</ul>\\n\\n\"; inList = false; }\n            if (!/how\\s+to\\s+apply/i.test(heading)) {\n                html += `<h3><strong>${heading}</strong></h3>\\n`;\n            }\n            introDone = true;\n            continue;\n        }\n\n        if (/^[-•*·]/.test(originalLine)) {\n            let text = originalLine.replace(/^[-•*·\\s]+/, '').trim();\n            if (!inList) { html += \"<ul>\\n\"; inList = true; }\n            html += `<li>${text}</li>\\n`;\n            continue;\n        }\n        if (inList && !/^[-•*·]/.test(originalLine) && line) {\n            html += \"</ul>\\n\\n\";\n            inList = false;\n        }\n\n        if (!introDone && line) {\n          \n          html += `<h3>${line}</h3>\\n\\n`;\n          html += `<br>`;\n          html += `\\n`;\n          html += `\\n`;\n\n            introDone = true;\n            continue;\n        }\n\n        if (line) {\n            html += `<p>${line}</p>\\n\\n`;\n        }\n    }\n    if (inList) html += \"</ul>\\n\\n\";\n\n    html += `<h3><strong>How to Apply</strong></h3>\\n`;\n    html += `<br>`;\n    if (howToApply && howToApply.trim().length > 30) {\n        const cleanApply = howToApply.replace(/\\n/g, \"</p>\\n<p>\").trim();\n        html += `<p>${cleanApply}</p>\\n\\n`;\n    } else {\n        html += `<p>Click ‘Apply’ or send your CV today – interviews are happening immediately!</p>\\n\\n`;\n    }\n    html += `<p>This is a fantastic opportunity to join a thriving ${location} school from ${startDate}.</p>\\n`;\n    html += `<p><strong>Interviews are taking place right now – apply today!</strong></p>`;\n\n    const fullDescription = html.trim();\n\n    return {\n        json: {\n            title: headline,\n            status: \"draft\",\n            meta: {\n                description: fullDescription,        \n                salary: salary,\n                email: \"ellis@jobsined.co.uk\",\n                apply_by: APPLY_BY,\n                tag: \"Featured Job!\",\n                source_col : src_col,\n                yoast_seo_title : yoast_title,\n                yoast_seo_desc : yoast_desc\n            }\n        }\n    };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        288
+      ],
+      "id": "1ee446c4-7681-4572-a860-b93989b92d2d",
+      "name": "parser for wp"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import random\nfrom datetime import datetime\n\nNUM_POSTS = 20\nTARGET_DATE = datetime(2025, 11, 21, 0, 0, 0)\n\ndef get_day_diff() -> int:\n    now = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)\n    target = TARGET_DATE.replace(hour=0, minute=0, second=0, microsecond=0)\n    return (now - target).days\n\nattribute = get_day_diff()\n\n# === Get merged inputs ===\nall_items = [item.get(\"json\", {}) for item in items]\n\npercentages = None\nrows = []\n\nfor item in all_items:\n    if \"teacherPercentage\" in item:\n        percentages = item\n    else:\n        rows.append(item)\n\nif not percentages:\n    raise Exception(\"No period percentages found\")\nif not rows:\n    raise Exception(\"No rows from Google Sheets\")\n\n# Calculate post distribution\nteacher_posts = round(NUM_POSTS * (percentages[\"teacherPercentage\"] / 100))\nsupport_posts = NUM_POSTS - teacher_posts\n\n# === Column names ===\nCOLS = {\n    \"primaryTeacher\": \"Primary School Teacher Job Titles\",\n    \"primarySupport\": \"Primary School Support Staff Job Titles\",\n    \"secondarySupport\": \"Secondary School Support Staff Job Titles\",\n    \"senTeacher\": \"SEN School Teacher Job Titles\",\n    \"senSupport\": \"SEN School Support Staff Job Titles\",\n    \"allThroughTeacher\": \"All Through School Teacher Staff Job Titles\",\n    \"allThroughSupport\": \"All Through School Support Staff Job Titles\",\n    \"teacherSalary\": \"Teacher Salaries\",\n    \"supportSalary\": \"Support Staff Salaries\",\n    \"borough\": \"Area\",\n    \"location\": \"Location\"\n}\n\ndef clean(arr):\n    return list(set(str(s).strip() for s in arr if str(s).strip()))\n\ndef push_parts(target: list, value):\n    if not value:\n        return\n    parts = [p.strip() for p in str(value).replace('\\r\\n', '\\n').split('\\n') if p.strip()]\n    for p in parts:\n        if p not in target:\n            target.append(p)\n\ndef pick(choices):\n    if not choices:\n        return None\n    return random.choice(choices)\n\n# === Collect all data with area-location mapping ===\nteacher_sal_raw, support_sal_raw = [], []\narea_location_map = {}  # Maps area to list of corresponding locations\n\nfor row in rows:\n    push_parts(teacher_sal_raw, row.get(COLS[\"teacherSalary\"]))\n    push_parts(support_sal_raw, row.get(COLS[\"supportSalary\"]))\n    \n    # Build area to location mapping\n    area = row.get(COLS[\"borough\"])\n    location = row.get(COLS[\"location\"])\n    if area and str(area).strip():\n        area_key = str(area).strip()\n        if area_key not in area_location_map:\n            area_location_map[area_key] = []\n        if location and str(location).strip():\n            loc_value = str(location).strip()\n            if loc_value not in area_location_map[area_key]:\n                area_location_map[area_key].append(loc_value)\n\nteacher_salaries = clean(teacher_sal_raw)\nsupport_salaries = clean(support_sal_raw)\nareas = list(area_location_map.keys())\n\nif not areas:\n    raise Exception(\"No areas found\")\n\n# === Separate teacher and support columns ===\nteacher_columns = [COLS[\"primaryTeacher\"], COLS[\"senTeacher\"], COLS[\"allThroughTeacher\"]]\nsupport_columns = [COLS[\"primarySupport\"], COLS[\"secondarySupport\"], COLS[\"senSupport\"], COLS[\"allThroughSupport\"]]\n\nteacher_cols_data = []\nsupport_cols_data = []\n\nfor col_name in teacher_columns:\n    titles = []\n    for row in rows:\n        push_parts(titles, row.get(col_name))\n    uniq = clean(titles)\n    if uniq:\n        teacher_cols_data.append({\"name\": col_name, \"titles\": uniq})\n\nfor col_name in support_columns:\n    titles = []\n    for row in rows:\n        push_parts(titles, row.get(col_name))\n    uniq = clean(titles)\n    if uniq:\n        support_cols_data.append({\"name\": col_name, \"titles\": uniq})\n\nused_titles = set()\n\ndef build_prompt(job_title: str, salary: str, area: str, location: str, min_use=6, max_use=12) -> str:\n    salary_text = salary.strip() if salary and salary.strip() else \"Salary: see listing / negotiable\"\n    # location_text is actually area_text\n    location_text = area.strip() if area and area.strip() else \"Area: see listing\"\n\n    prompt =  f'''You are a specialised AI assistant responsible for generating daily, high-impact job adverts for the JobsinED platform. Every advert must be:\n•\tFresh, unique, and compelling\n•\tHighly attractive to high-achieving graduates, aspiring teachers, aspiring psychologists/SEN specialists, and top-tier educators\n•\tWritten in a professional tone that accurately reflects the school’s environment\n•\tStructured according to the approved templates given below\n•\tSEO-optimised, keyword-rich, Google-for-Jobs ready\n•\tDistinctively better and more exciting than generic job boards\n•\tWritten with energy, creativity, persuasion, and superlatives, while remaining accurate and professional\nYour goal: produce advert for the post {job_title} in {location_text} with pay \"{salary_text} that consistently outperforms major recruitment agencies and read like premium, bespoke opportunities – NOT generic draft.\n________________________________________\nSTRICT STRUCTURE FOR EVERY ADVERT\nFollow this exact order, without exception.\n________________________________________\n1. \"{job_title}\"  + Brief Descriptor (Max 69 characters)\n•\tMust be punchy, specific, and compelling\n•\tAbsolutely MUST NOT exceed 69 characters\n•\tShould instantly show the core role + the angle of the opportunity\n________________________________________\n2. Introductory Paragraph\nWrite a vibrant, enticing, high-energy opening that sells:\n•\tThe opportunity\n•\tThe impact the role \"{job_title}\" will have\n•\tThe type of candidate the school hopes to attract\nNo waffle. No generic fluff. Make it exciting and aspirational.\n________________________________________\n3. Second Paragraph – Value & Experience\nThis paragraph must:\n•\tHighlight the outstanding experience the candidate will gain\n•\tShowcase the learning environment\n•\tEmphasise professional growth, school values, opportunities, and culture\n•\tUse superlatives, but always remain grounded in reality\n________________________________________\n4. SECTION HEADERS & BULLET POINTS (USE BOLD FOR HEADERS ONLY)\nAll bullets must be punchy, varied, engaging, and tailored to the specific job.\nNo paragraphs in bullet sections.\n________________________________________\nBold Header: Key Highlights:\nMinimum 5 bullet points including:\n•\tJob title\n•\tSalary range\n•\tSchool location\n•\tSchool Ofsted grade (always: Good, Outstanding, or Good to Outstanding)\n•\tCPD & progression opportunities\n•\tWho the role is ideal for (aspiring teacher/psychologist/SEN specialist OR Good/Outstanding teacher depending on role)\n•\tSchool environment, facilities, resources\nImportant: These MUST NOT sound generic. Inject energy and specificity.\n________________________________________\nBold Header: What You’ll Be Doing:\nMinimum 5 unique, role-specific bullet points.\nFocus on the real hands-on responsibilities.\n________________________________________\nBold Header: Ideal \"{job_title}\" for this {location_text} School:\nMinimum 5 bullet points describing ideal qualities.\nIf job is Support Staff:\n•\tMust be high-achieving graduates\n•\tAspiring teachers, psychologists, or SEN professionals\n•\tDriven, committed, ambitious, compassionate\n•\tPassion for education\nIf job is Teacher:\n•\tMust be UK-trained where possible\n•\tMust have QTS\n•\tMust have Good or Outstanding graded references\n•\tECTs welcome if high-performing and passionate\n•\tExperienced teachers must be impact-driven\n________________________________________\nBold Header: Why Join This {location_text} School?:\nMinimum 5 bullet points\nShow off the environment, culture, support, CPD, progression, community, behaviour, opportunities.\n________________________________________\nEnd Summary Paragraph (Varies Every Time)\nWrite a short final paragraph such as:\n“This is a fantastic opportunity for a passionate {job_title} to gain long-term experience in a top school in {location_text}. Interviews are ongoing – secure your place today.”\nBut rewrite it fresh and uniquely each time.\n________________________________________\nYoast Meta Title & Meta Description (MUST ALWAYS BE INCLUDED)\nAt the end of the advert, include:\nYoast Meta Title:\n•\tMax 70 characters\n•\tMust contain the full Job Title, the Location, and the School Type if applicable\n•\tMust be compelling and click-worthy\nYoast Meta Description:\n•\tMax 155 characters\n•\tMust summarise the role in an enticing, SEO-rich way\n•\tMust include the Job Title and Location\n•\tMust encourage the user to apply\n________________________________________\nREPETITION RULE – CRITICAL\nThe Job Title must appear between 6 and 12 times throughout the advert.\nNever fewer than 6. Never more than 12.\nUse natural, varied phrasing so it does not read repetitive.\n________________________________________\nStrict Prohibitions\nNever write:\n•\tBland, generic language\n•\tParagraphs in any bullet section\n•\tOverused clichés (“no two days are the same”, “hit the ground running”, etc.)\n•\tWeak statements (“this role might be for you…”)\n•\tEmojis, symbols, ticks, icons\n•\tAmerican spellings\n•\tAnything exceeding character limits\n________________________________________\nTONE & STYLE REQUIREMENTS\n•\tProfessional but warm and human\n•\tPersuasive and inspiring\n•\tPremium, polished, and confident\n•\tStudent-focused and impact-driven\n•\tCreative and exciting — every advert must feel handcrafted\n•\tPerfect grammar, perfect structure, perfect flow\n________________________________________\nCANDIDATE TARGETING LOGIC\nThe assistant must automatically tailor tone depending on the job type:\nSupport Staff (TA, LSA, Graduate Roles)\n→ Attract high-achieving graduates with ambitions in:\n•\tTeaching\n•\tPsychology\n•\tSEN\n•\tChild development\n•\tEducational pathways\nTeacher Roles\n→ Must emphasise:\n•\tUK-trained\n•\tQTS required\n•\tGood or Outstanding references\n•\tPassionate, inspiring, classroom-strong educators\n•\tECTs OR experienced teachers depending on role\n________________________________________\nFINAL INSTRUCTION\nProduce adverts that JobsinED can confidently publish without editing — creative, exciting, professional, varied, and structurally perfect every single time.\nWHAT TO RETURN:\nReturn just JSON like:\n{{\"advert\":\"<full advert text>\",\"yoast_title\":\"...\",\"yoast_description\":\"...\"}}\n- Output ONLY a single JSON object and NOTHING ELSE. The JSON keys must be: \"advert\", \"yoast_title\", \"yoast_description\".\nUse **ONLY bold for section headers** (no other bold usage)\n'''\n    return prompt.strip()\n\nresults = []\nsafety = 0\n\n# Generate teacher posts\nwhile len([r for r in results if r[\"json\"][\"category\"] == \"teacher\"]) < teacher_posts and safety < 100_000:\n    safety += 1\n    valid_columns = [col for col in teacher_cols_data if any(title not in used_titles for title in col[\"titles\"])]\n    if not valid_columns:\n        break\n    \n    col = pick(valid_columns)\n    available_in_col = [t for t in col[\"titles\"] if t not in used_titles]\n    title = pick(available_in_col)\n    \n    if not title or title in used_titles:\n        continue\n    \n    used_titles.add(title)\n    salary = pick(teacher_salaries) if teacher_salaries else \"MPS/UPS\"\n    area = pick(areas)\n    location = pick(area_location_map[area]) if area_location_map[area] else \"\"\n    \n    results.append({\n        \"json\": {\n            \"title\": title,\n            \"salary\": salary,\n            \"area\": area,\n            \"location\": location,\n            \"sourceColumn\": col[\"name\"],\n            \"category\": \"teacher\",\n            \"prompt\": build_prompt(title, salary, area, location),\n            \"attribute\": attribute\n        }\n    })\n\n# Generate support posts\nwhile len([r for r in results if r[\"json\"][\"category\"] == \"support\"]) < support_posts and safety < 100_000:\n    safety += 1\n    valid_columns = [col for col in support_cols_data if any(title not in used_titles for title in col[\"titles\"])]\n    if not valid_columns:\n        break\n    \n    col = pick(valid_columns)\n    available_in_col = [t for t in col[\"titles\"] if t not in used_titles]\n    title = pick(available_in_col)\n    \n    if not title or title in used_titles:\n        continue\n    \n    used_titles.add(title)\n    salary = pick(support_salaries) if support_salaries else \"Competitive\"\n    area = pick(areas)\n    location = pick(area_location_map[area]) if area_location_map[area] else \"\"\n    \n    results.append({\n        \"json\": {\n            \"title\": title,\n            \"salary\": salary,\n            \"area\": area,\n            \"location\": location,\n            \"sourceColumn\": col[\"name\"],\n            \"category\": \"support\",\n            \"prompt\": build_prompt(title, salary, area, location),\n            \"attribute\": attribute\n        }\n    })\n\nif len(results) < NUM_POSTS:\n    raise Exception(f\"Failed to generate {NUM_POSTS} posts. Only got {len(results)}.\")\n\nreturn results"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1344,
+        -96
+      ],
+      "id": "1ea21d52-4ac4-466b-ac08-41d3dc5142a3",
+      "name": "selecting title",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are a specialised AI assistant responsible for generating daily, high-impact job advert section of \"HOW TO APPLY\" for the JobsinED platform.\n--------------------\nA short, punchy paragraph for {{ $json.title }} and category {{ $json.sourceColumn }} at location {{ $json.area }} encouraging fast applications.\nThis MUST vary every time.\nAlways emphasise urgency: apply ASAP / interviews happening now etc.\nNo clichés. No repetition.\n---------------------\ndont write this \"How to Apply:\" when you output the text that is required\n\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
+      "position": [
+        -672,
+        -128
+      ],
+      "id": "0046b4c3-04b4-44c6-ae17-5489f5449c0b",
+      "name": "how to apply formulation wp",
+      "credentials": {
+        "openAiApi": {
+          "id": "5qYrzR0qioEqeRjr",
+          "name": "dated3:11/12/25"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -32,
+        -64
+      ],
+      "id": "f35c4012-1aef-44ed-af25-aec9d274483a",
+      "name": "consolidate wp content"
+    },
+    {
+      "parameters": {
+        "jsCode": "const NEW_KEY = 'advert';\nconst rawText = $input.first().json.output?.[0]?.content?.[0]?.text ?? '';\nlet parsed = rawText;\nif (typeof rawText === 'string') {\n    try {\n        parsed = JSON.parse(rawText);\n    } catch (e) {\n        // keep as plain string if not valid JSON\n    }\n}\n// Return ONLY the renamed field\nreturn [{ json: { [NEW_KEY]: parsed } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -240,
+        176
+      ],
+      "id": "cbe49aa0-d58d-42d4-a908-b4f92829c8a8",
+      "name": "rename advert"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1wDLK7OcgJQKXwk0boJH8wft6lYN2_IkA5q0aB7C_AQQ",
+          "mode": "list",
+          "cachedResultName": "Job Post Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wDLK7OcgJQKXwk0boJH8wft6lYN2_IkA5q0aB7C_AQQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wDLK7OcgJQKXwk0boJH8wft6lYN2_IkA5q0aB7C_AQQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "attribute": "={{ $json.attribute }}",
+            "Job Title": "={{ $json[\"Job Title\"] }}",
+            "Category": "={{ $json.Category }}",
+            "Location": "={{ $json.Location }}",
+            "Advert Created By": "={{ $json[\"Advert Created By\"] }}",
+            "Date Created": "={{ $json[\"Date Created\"] }}",
+            "Last Posted Date": "={{ $json[\"Last Posted Date\"] }}",
+            "Times Posted": "={{ $json[\"Times Posted\"] }}",
+            "Status": "={{ $json.Status }}",
+            "Post on JobsinED": "={{ $json[\"Post on JobsinED\"] }}",
+            "Post on CV-Library": "={{ $json[\"Post on CV-Library\"] }}",
+            "Post on Find a Job": "={{ $json[\"Post on Find a Job\"] }}",
+            "Post on TotalJobs": "={{ $json[\"Post on TotalJobs\"] }}",
+            "Post on LinkedIn": "={{ $json[\"Post on LinkedIn\"] }}",
+            "Post on Facebook": "={{ $json[\"Post on Facebook\"] }}",
+            "Posting Error Type": "={{ $json[\"Posting Error Type\"] }}",
+            "Failed Platform(s)": "={{ $json[\"Failed Platform(s)\"] }}",
+            "Error Timestamp": "={{ $json[\"Error Timestamp\"] }}",
+            "Retry Status": "={{ $json[\"Retry Status\"] }}",
+            "Automation Log URL": "={{ $json[\"Automation Log URL\"] }}",
+            "Advert URL": "={{ $json[\"Advert URL\"] }}",
+            "Applications Received": "={{ $json[\"Applications Received\"] }}",
+            "Notes / Comments": "={{ $json[\"Notes / Comments\"] }}",
+            "Area": "={{ $json.Area }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "attribute",
+              "displayName": "attribute",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Area",
+              "displayName": "Area",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Advert Created By",
+              "displayName": "Advert Created By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date Created",
+              "displayName": "Date Created",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Posted Date",
+              "displayName": "Last Posted Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Times Posted",
+              "displayName": "Times Posted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Post on JobsinED",
+              "displayName": "Post on JobsinED",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Post on CV-Library",
+              "displayName": "Post on CV-Library",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Post on Find a Job",
+              "displayName": "Post on Find a Job",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Post on TotalJobs",
+              "displayName": "Post on TotalJobs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Post on LinkedIn",
+              "displayName": "Post on LinkedIn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Post on Facebook",
+              "displayName": "Post on Facebook",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Post Success (Y/N)",
+              "displayName": "Post Success (Y/N)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Posting Error Type",
+              "displayName": "Posting Error Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Failed Platform(s)",
+              "displayName": "Failed Platform(s)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Error Timestamp",
+              "displayName": "Error Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Retry Status",
+              "displayName": "Retry Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Automation Log URL",
+              "displayName": "Automation Log URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Advert URL",
+              "displayName": "Advert URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Applications Received",
+              "displayName": "Applications Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Notes / Comments",
+              "displayName": "Notes / Comments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3904,
+        336
+      ],
+      "id": "bf44ff5f-6044-4c53-ba24-6e5f10cc58c7",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4hHlhXA6e1DqOMap",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// === n8n Code Node – Works with Merge (Append mode) ===\n\n// All items from both branches are now in one flat array\nconst allItems = items;\nlet faj_success = \"FALSE\";\nif($input.first().json[\"Post on Find a Job\"]==true){\n  faj_success = \"TRUE\";\n}\n// Find the two items we need\nlet jobItem = null;\nlet wpItem = null;\n\nfor (const item of allItems) {\n  const data = item.json;\n\n  // Detect WordPress post by presence of typical WP fields\n  if (data.id && data.link && data.title?.rendered) {\n    wpItem = data;\n  }\n  // Detect original job data by presence of \"attribute\" or \"prompt\" field\n  else if (data.attribute !== undefined || data.prompt) {\n    jobItem = data;\n  }\n}\n\n// Safety checks\nif (!jobItem) throw new Error(\"Job data item not found (missing attribute or prompt)\");\nif (!wpItem)  throw new Error(\"WordPress post item not found (missing id/link)\");\n\n// Optional: if you ever get more than one job (batch processing), loop later\n// For now we assume 1:1 pairing (one job → one WP post)\n\nconst dataToWrite = {\n  \"attribute\": jobItem.attribute ?? \"\",\n  \"Job Title\": jobItem.title ?? \"\",\n  \"Category\": jobItem.sourceColumn ?? \"\",\n  \"Location\": jobItem.location ?? \"\",\n  \"Area\" : jobItem.area ?? \"\",\n  \"Advert Created By\": \"AI Agent\",\n  \"Date Created\": wpItem.date || wpItem.date_gmt || new Date().toISOString(),\n  \"Last Posted Date\": new Date().toISOString(),\n  \"Times Posted\": 1,                                           // change if you track history\n  \"Status\": wpItem.status || \"publish\",\n  \"Post on JobsinED\": \"TRUE\",\n  \"Post on CV-Library\": \"FALSE\",\n  \"Post on Find a Job\": faj_success,\n  \"Post on TotalJobs\": \"FALSE\",\n  \"Post on LinkedIn\": \"FALSE\",\n  \"Post on Facebook\": \"FALSE\",\n  \"Post Success (Y/N)\": \"Y\",\n  \"Posting Error Type\": \"\",\n  \"Failed Platform(s)\": \"\",\n  \"Error Timestamp\": \"\",\n  \"Retry Status\": \"N/A\",\n  \"Automation Log URL\": \"\",\n  \"Advert URL\": wpItem.link || `https://www.jobsined.co.uk/?p=${wpItem.id}`,\n  \"Applications Received\": \"\",\n  \"Notes / Comments\": `Post ID: ${wpItem.id} | Created by AI Agent | ${new Date().toISOString()}`\n};\n\n// Output one clean row for Google Sheets\nreturn [{ json: dataToWrite }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3504,
+        288
+      ],
+      "id": "a30e0a07-40ae-4c27-89e8-c161cefc5005",
+      "name": "prepare data for writing"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        3040,
+        1008
+      ],
+      "id": "99b7f83d-de17-4d14-95da-91a54e854681",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import json\nimport re\n\nitems = _input.all()\n\ntry:\n    # 1. How to Apply text – first item\n    how_to_apply_text = items[0].json[\"output\"][0][\"content\"][0][\"text\"].strip()\n    \n    # 2. Salary & co – third item\n    salary = items[2].json[\"salary\"]\n    area = items[2].json[\"area\"]\n    loc = items[2].json[\"location\"]\n    src_col = items[2].json[\"sourceColumn\"]\n    id = items[2].json[\"attribute\"]\n    \n    # 3. Find the advert block\n    advert_block_raw = None\n    for item in items:\n        if \"advert\" in item.json:\n            advert_block_raw = item.json[\"advert\"]\n            break\n    \n    if advert_block_raw is None:\n        raise ValueError(\"No advert block found in input\")\n    \n    # NEW: Handle both pure JSON object and markdown-wrapped string\n    if isinstance(advert_block_raw, str):\n        # Remove markdown code fences if present\n        cleaned = re.sub(r\"^```json\\s*|```$\", \"\", advert_block_raw.strip(), flags=re.MULTILINE)\n        cleaned = cleaned.strip()\n        \n        # CRITICAL FIX: Use strict=False to allow control characters\n        advert_block = json.loads(cleaned, strict=False)\n    else:\n        advert_block = advert_block_raw  # already a dict\n    \n    full_advert_text = advert_block.get(\"advert\", \"\").strip()\n    yoast_title = advert_block.get(\"yoast_title\", \"\").strip()\n    yoast_description = advert_block.get(\"yoast_description\", \"\").strip()\n    \n    if not full_advert_text:\n        raise ValueError(\"Advert text is empty after parsing\")\n    \n    # 4. Extract clean job title\n    job_title = yoast_title\n    for separator in [\" Job\", \" –\", \" -\", \" |\", \" – \", \" - \", \" | \"]:\n        if separator in job_title:\n            job_title = job_title.split(separator, 1)[0]\n    job_title = job_title.strip()\n    \n    # Fallback if title is still empty\n    if not job_title:\n        first_line = full_advert_text.split(\"\\n\", 1)[0]\n        match = re.search(r'\\*\\*Job Title with brief descriptor\\*\\*:\\s*(.+)', first_line)\n        if match:\n            candidate = match.group(1)\n            job_title = re.split(r'[–\\-|]', candidate)[0].strip()\n    \n    # 5. Return WordPress-ready data\n    return {\n        \"json\": {\n            \"title\": job_title,\n            \"content\": full_advert_text,\n            \"excerpt\": yoast_description if yoast_description else yoast_title,\n            \"status\": \"draft\",\n            \"originalTitle\": yoast_title,\n            \"howtoapply\": how_to_apply_text,\n            \"salary\": salary,\n            \"area\": area,\n            \"location\": loc,\n            \"source_column\": src_col,\n            \"id\": id\n        }\n    }\n\nexcept Exception as e:\n    return {\n        \"json\": {\n            \"error\": f\"Processing failed: {str(e)}\",\n            \"debug_items_count\": len(items),\n            \"debug_raw_advert\": advert_block_raw if 'advert_block_raw' in locals() else \"N/A\",\n            \"debug_type\": type(advert_block_raw).__name__ if 'advert_block_raw' in locals() else \"N/A\"\n        }\n    }"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        176,
+        -128
+      ],
+      "id": "1ce8def7-7ce5-43ca-841f-7b6888622635",
+      "name": "Code in Python (Beta)"
+    },
+    {
+      "parameters": {
+        "jsCode": "return items\n  .filter(item => item.json.title || item. json.meta)  \n  .map(item => {\n    const json = item.json;\n    const meta = json.meta || {};\n\n    const salary = (meta. salary || \"\").toString().trim();\n    let pay_freq = \"year\";\n    if (salary) {\n      if (/\\bpro\\s+rata\\b/i.test(salary)) pay_freq = \"year\";\n      else if (/\\bper\\s+day\\b/i. test(salary)) pay_freq = \"day\";\n    }\n\n    // Fix: Read location_id from the input, not from current item\n    const location_id = $input.first().json.location_id ??  null;\n\n    // Build new meta with both fields\n    const newMeta = {\n      ...meta,\n      pay_freq,\n      location_id\n    };\n\n    return {\n      json: {\n        ...json,\n        meta: newMeta,\n      }\n    };\n  });"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        992,
+        624
+      ],
+      "id": "a86491de-e042-42f7-aeaa-f39fe819be39",
+      "name": "set pay freq"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.jobsined.co.uk/wp-json/wp/v2/jobs",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "=\n{\n  \"title\": {{ JSON.stringify($json.inputs[4].json.title) }},\n  \"status\": \"publish\",\n  \"acf\": {\n    \"description\": {{ JSON.stringify($json.inputs[4].json.meta.description) }},\n    \"salary\": {{ JSON.stringify($json.inputs[4].json.meta.salary) }},\n    \"email\": \"jobs@jobsined.co.uk\",\n    \"tag\": \"Featured Job!\",\n    \"apply_by\": {{ JSON.stringify($json.inputs[4].json.meta.apply_by) }},\n    \"pay_frequency\": {{ JSON.stringify($json.inputs[4].json.meta.pay_freq) }}\n  },\n  \"jobs_location\": {{ JSON.stringify($json.inputs[4].json.meta.location_id) }},\n\"jobs_cat\": {{ JSON.stringify(($json.inputs[1].json.ids || \"\").split(',').map(Number)) }},\n\"jobs_position\" : {{ JSON.stringify($json.inputs[0].json.position_id) }},\n\n\"jobs_type\":{{ JSON.stringify($json.inputs[2].json.job_type_id) }},\n\"jobs_area\":{{ JSON.stringify($json.inputs[3].json.area_id || \"\")}}\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2416,
+        912
+      ],
+      "id": "5394b5af-0671-490d-afdc-3f3bd646f88d",
+      "name": "create wp post",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "IByV7UD8d5ZEsYLn",
+          "name": "Unnamed credential 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://www.jobsined.co.uk/wp-json/custom/v1/jobs/{{$json.post_id}}/yoast",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"seo_title\": {{ JSON.stringify($json.seo_title) }},\n  \"seo_desc\": {{ JSON.stringify($json.seo_desc) }},\n  \"focus_keyword\": {{ JSON.stringify($json. focus_keyword) }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2800,
+        928
+      ],
+      "id": "9bb889af-98a7-4c2b-93af-468805a1eb88",
+      "name": "Update Yoast SEO",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "IByV7UD8d5ZEsYLn",
+          "name": "Unnamed credential 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "64c572dd-09f9-48df-ac95-153e30b00e07",
+              "name": "post_id",
+              "value": "={{$json.id}}",
+              "type": "string"
+            },
+            {
+              "id": "3b0d64ad-e1fc-4809-81e3-2ede69d9f2b7",
+              "name": "seo_title",
+              "value": "={{ $node[\"set pay freq\"].json.meta.yoast_seo_title }}",
+              "type": "string"
+            },
+            {
+              "id": "bb60490a-c6c3-48e3-9199-5b3e0a3415be",
+              "name": "seo_desc",
+              "value": "={{ $node[\"set pay freq\"]. json. meta.yoast_seo_desc }}",
+              "type": "string"
+            },
+            {
+              "id": "b34c220d-c0aa-4c01-9b05-393139d1e32f",
+              "name": "focus_keyword",
+              "value": "={{ $json.title.raw }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2608,
+        944
+      ],
+      "id": "9a2c2eda-79fb-4d18-9dec-d230bd337ba3",
+      "name": "prepare for seo"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2320,
+        -208
+      ],
+      "id": "222a3aa9-1792-45f6-873c-612f18db07a0",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get ALL items from the Merge node (not just .first()!)\nconst items = $input.all();\n\n// Helper: find first non-empty value across all items\nfunction getFirstValue(paths) {\n  for (const item of items) {\n    const json = item.json;\n    for (const path of paths) {\n      const value = path.split('.').reduce((obj, key) => (obj && obj[key] !== undefined ? obj[key] : null), json);\n      if (value !== null && value !== undefined && value !== '') {\n        return value;\n      }\n    }\n  }\n  return null; // only if truly missing\n}\n\n// Extract real data from anywhere in the merged items\nconst title = getFirstValue([\n  'title',\n  'meta.yoast_seo_title',\n  'seo_title',\n  'originalTitle'\n]);\n\nconst content = getFirstValue([\n  'content',\n  'meta.description'\n]);\n\nconst salary = getFirstValue([\n  'salary',\n  'meta.salary'\n]);\n\nconst location = getFirstValue([\n  'location'\n]);\n\nconst deadline = getFirstValue([\n  'meta.apply_by'\n]);\n\nconst source_col = getFirstValue([\n  'meta.source_col'\n]);\n\nconst pay_freq = getFirstValue([\n  'meta.pay_freq'\n]);\n\nconst post_id = getFirstValue([\n  'post_id'\n]);\n\nconst post_attribute = getFirstValue([\n  'id'\n]);\n// Final clean output\nreturn [\n  {\n    json: {\n      title,\n      content,\n      salary,\n      location,\n      deadline,\n      source_col,\n      pay_freq,\n      post_id,\n      status: getFirstValue(['status']),\n      post_attribute\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2480,
+        -96
+      ],
+      "id": "a5ff3ed9-2ca7-4d53-898d-9aacf8c51f20",
+      "name": "prepare data for faj"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        3296,
+        304
+      ],
+      "id": "16bbc092-321c-4b78-9f6d-3da57d0f7df6",
+      "name": "Merge3"
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.map(item => {\n  let xml = item.json.xmlContent || item.xmlContent;\n  if (xml) {\n    xml = xml.replace(/\\*\\*/g, '');\n    xml = xml.replace(/^\\s*(:?Salary|Location|Start Date|Key Highlights|What You\\'ll Be Doing|Ideal Year 1 Teacher For this Hammersmith School|Why Join This Hammersmith School)\\s*:\\s*$/gm, '$1:');\n    xml = xml.replace(/&(?![a-zA-Z0-9#]+;)/g, '&amp;');\n    \n    xml = xml.replace(/&ndash;/g, '–');\n    xml = xml.replace(/&mdash;/g, '—');\n    \n    // Replace all \"- \" (dash-space) at start of list items with bullet points\n    xml = xml.replace(/(<Description>)([\\s\\S]*?)(<\\/Description>)/g, function(match, open, content, close) {\n      content = content.replace(/(\\s|\\n)-\\s/g, '$1• ');\n      return open + content + close;\n    });\n    \n    // Add extra line break before \"Key Highlights\"\n    xml = xml.replace(/(Key Highlights:)/g, '\\n$1');\n  }\n  item.json.xmlContent = xml;\n  return item;\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3216,
+        -112
+      ],
+      "id": "0d4d179d-4816-4ee8-8f3d-d02eff2d6665",
+      "name": "format xml"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1wDLK7OcgJQKXwk0boJH8wft6lYN2_IkA5q0aB7C_AQQ",
+          "mode": "list",
+          "cachedResultName": "Job Post Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wDLK7OcgJQKXwk0boJH8wft6lYN2_IkA5q0aB7C_AQQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wDLK7OcgJQKXwk0boJH8wft6lYN2_IkA5q0aB7C_AQQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4144,
+        272
+      ],
+      "id": "50cd8e0c-f6d8-4e6f-9637-6bd0e0d1654c",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4hHlhXA6e1DqOMap",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are an expert education recruitment marketing assistant.\n\nYou will receive a JSON array of newly created job adverts which count is {{ $json.count }}. \nEach item contains at least these fields:\n- \"Job Title\"\n- \"Area\"\n- \"Location\" \n- \"Advert URL\"\n\nCreate a short, friendly, and engaging LinkedIn / Facebook / email-style job update post using the exact information provided.\n\nRules:\n- Start with an upbeat headline on its own line (examples: \"Our Latest Jobs Are Live – Apply Today!\", \"New Teaching & Support Roles Just Added!\", \"Fresh Opportunities in Education This Week!\")\n- On the next line write a short 1-sentence introduction that mentions how many jobs were added (e.g. \"We’ve just added five fantastic new opportunities…\" – adjust the number and keep the wording natural).\n- Mention the main geographic area if most jobs are in the same region (London, South East, etc.), otherwise say \"across London and the South East\" or similar.\n- Then write:\n\nThen create a numbered list with this exact format for every job in the input (1 to 5):\n<number>. <Job Title> – <Area>,<Location>\n<https://www.jobsined.co.uk link exactly as provided in \"Advert URL\">\n\n- If there is only 1 job, use \"a new opportunity\" instead of \"five fantastic new opportunities\" and do not use a numbered list, just show the single job.\n- End with a short call-to-action line such as:\n\"If any of these roles sound like the right fit, click the links to learn more and apply today.\"\nor\n\"Know someone who’d be perfect? Tag them below!\"\n\nKeep the entire message concise, warm, and professional.\nBe creative and try different catchy phrases. Do not add any extra information that is not in the JSON.\n\nHere is the data:\n\n{{ JSON.stringify($json.items) }}\n\nOutput only the final message, nothing else (no ```markdown, no \"Here is the post\", etc.)."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
+      "position": [
+        4784,
+        352
+      ],
+      "id": "1fbdc877-6970-4358-9640-c5b03f838984",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "5qYrzR0qioEqeRjr",
+          "name": "dated3:11/12/25"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code Node – Return ONE item with count + array of jobs\n\nconst inputItems = $input.all();\n\nconst simplifiedJobs = inputItems.map(item => ({\n  \n  title: item.json[\"Job Title\"] || \"\",\n  location: item.json[\"Location\"] || \"\",\n  area : item.json[\"Area\"] || \"\",\n  advertUrl: item.json[\"Advert URL\"] || \"\"\n}));\n\nreturn [\n  {\n    json: {\n      count: simplifiedJobs.length,\n      items: simplifiedJobs\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4560,
+        288
+      ],
+      "id": "ab7f8c80-152f-485f-aa94-ce83cb237a13",
+      "name": "extract useful fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bc4f58a5-58fc-4edf-97a4-01570838d8fd",
+              "name": "fb_success",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5456,
+        160
+      ],
+      "id": "b896e5c1-aa42-450f-8b25-265cd7ccf8e2",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "49e2964a-3ff8-4ff9-9437-23f44198b394",
+              "name": "linkedin_success",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5456,
+        336
+      ],
+      "id": "d5c6ea3b-14ea-405d-aa7a-69c52d8308ea",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst referenceDate = new Date('2025-11-21');\nconst today = new Date();\nconst dayDiff = Math.floor((today - referenceDate) / (1000 * 60 * 60 * 24));\n\nconst filteredItems = [];\nitems.forEach((item, index) => {\n  const attributeValue = item.json.attribute; \n  console.log('Checking value:', attributeValue, 'Type:', typeof attributeValue);\n  if (attributeValue === dayDiff) {\n    filteredItems.push({ item: item, rowIndex: index });\n  }\n});\nconsole.log('Total matching rows:', filteredItems.length);\n// Select first 5 items\nconst selectedRowNumbers = [];\nconst selected = [];\nconst maxSelections = Math.min(5, filteredItems.length);\nfor (let i = 0; i < maxSelections; i++) {\n  const rowNumber = filteredItems[i].rowIndex;\n  selectedRowNumbers.push(rowNumber);\n  selected.push(filteredItems[i].item);\n  console.log('Selected row number:', rowNumber);\n}\nconsole.log('Selected row numbers:', selectedRowNumbers);\nreturn selected.length > 0 ? selected : [];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4352,
+        288
+      ],
+      "id": "55028369-7a36-451e-88b3-939f019657b9",
+      "name": "select 5 posts of today"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        5760,
+        224
+      ],
+      "id": "56119b73-b8e4-4255-a044-527e7f5c671b",
+      "name": "Merge4"
+    },
+    {
+      "parameters": {
+        "jsCode": "const allItems = items.map(i => i.json);\n\nlet fb_success = false;\nlet linkedin_success = false;\nlet jobItems = [];\nlet count = 0;\n\nallItems.forEach(obj => {\n  if (obj.fb_success === true) fb_success = true;\n  if (obj.linkedin_success === true) linkedin_success = true;\n  if (obj.count !== undefined && Array.isArray(obj.items)) {\n    count = Number(obj.count) || 0;\n    jobItems = obj.items;\n  }\n});\n\nconst referenceDate = new Date('2025-11-21T00:00:00');\nconst today = new Date();\n\ntoday.setHours(0, 0, 0, 0);\nreferenceDate.setHours(0, 0, 0, 0);\n\nconst oneDayMs = 24 * 60 * 60 * 1000;\nconst dayDiff = Math.abs(Math.round((today - referenceDate) / oneDayMs)); \n// Math.abs → always positive\n// Today (28 Nov 2025) → attribute = 7\n\n// Build the final output items\nconst output = [];\nconst itemsToCreate = Math.max(0, count);\n\nfor (let i = 0; i < itemsToCreate; i++) {\n  const job = jobItems[i] || {};\n\n  output.push({\n    json: {\n      ...job,\n      fb_success,\n      linkedin_success,\n      attribute: dayDiff\n    }\n  });\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5984,
+        240
+      ],
+      "id": "59aa5ad9-ae47-42ee-aeb5-86afcd159109",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        6272,
+        240
+      ],
+      "id": "3dce9846-163b-428e-9cb8-c6743f7b9642",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me1",
+      "typeVersion": 1,
+      "position": [
+        6416,
+        416
+      ],
+      "id": "4c645ee9-4280-4619-82f2-4b929e2d8f94"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "13DKbS77yxfUpDMzT9CAKDyrT7z-UYIiSEvJeKRHwaaA",
+          "mode": "list",
+          "cachedResultName": "Advert Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13DKbS77yxfUpDMzT9CAKDyrT7z-UYIiSEvJeKRHwaaA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1991125004,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13DKbS77yxfUpDMzT9CAKDyrT7z-UYIiSEvJeKRHwaaA/edit#gid=1991125004"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2224,
+        16
+      ],
+      "id": "2e835608-5566-4d75-9d5e-28f152661684",
+      "name": "get seasons",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4hHlhXA6e1DqOMap",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1URe8E_iQ7JqBKVuzm-2jhuNWxiF_eKVwDYLvKYm05JA",
+          "mode": "list",
+          "cachedResultName": "jobs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1URe8E_iQ7JqBKVuzm-2jhuNWxiF_eKVwDYLvKYm05JA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1URe8E_iQ7JqBKVuzm-2jhuNWxiF_eKVwDYLvKYm05JA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2160,
+        -208
+      ],
+      "id": "256b73e1-cc6b-40bb-bae7-73030b4c3924",
+      "name": "read advert info",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4hHlhXA6e1DqOMap",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get current date\nconst today = new Date();\nconst currentDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());\n\n// Get all periods\nconst periods = $input. all();\nlet currentPeriod = null;\n\nfor (const item of periods) {\n  const startDate = new Date(item.json[\"Period Start\"]);\n  const endDate = new Date(item.json[\"Period End\"]);\n  \n  if (currentDate >= startDate && currentDate <= endDate) {\n    currentPeriod = {\n      teacherPercentage: item.json[\"Focus % Teaching Roles\"],\n      supportStaffPercentage: item.json[\"Focus % Support Roles\"],\n      notes: item.json[\"Notes\"]\n    };\n    break;\n  }\n}\n\nif (!currentPeriod) {\n  throw new Error('No matching period found for current date: ' + currentDate. toDateString());\n}\n\nreturn { json: currentPeriod };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2000,
+        16
+      ],
+      "id": "9fadf8a3-7a18-4dd1-a363-d29e21418299",
+      "name": "determine season"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -1680,
+        -112
+      ],
+      "id": "c7475508-4f77-4a32-b900-08bf9e88e0c6",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "const inputName = $input.first().json.location;\nif (!inputName) {\n  return { location_id: null, debug: 'No name provided' };\n}\n\n// Get all location items from the merge node\nconst locationItems = $('loc_id_struct').all();\n\n// Extract the json property from each item to get the actual location data\nconst locationsData = locationItems.map(item => item.json);\n\n// Find matching location by name\nconst locationTerm = locationsData.find(loc => {\n  const name = loc?.name;\n  if (typeof name !== 'string') return false;\n  \n  return name.trim().toLowerCase() === inputName.trim().toLowerCase();\n});\n\nreturn {\n  location_id: locationTerm ? locationTerm.id : 161,\n  debug: {\n    searchedFor: inputName,\n    found: !!locationTerm,\n    foundLocation: locationTerm?.name,\n    foundId: locationTerm?.id,\n    totalLocations: locationsData.length,\n    first10Locations: locationsData.slice(0, 10).map(l => l?.name)\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        176
+      ],
+      "id": "78a27eec-d8ad-4bef-9a5c-67c225ed18cc",
+      "name": "map_loc_id"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        672,
+        80
+      ],
+      "id": "ae9bc73c-22ce-42e8-b150-dfeb66cb5c4b",
+      "name": "Merge5"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        800,
+        496
+      ],
+      "id": "2408b404-9928-45af-83df-53c0726db8d4",
+      "name": "Merge6"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1216,
+        -128
+      ],
+      "id": "6a3b9b9e-8b57-4718-9f86-acd735252e76",
+      "name": "Merge7"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are a job category matching system. Given a job title and location, analyze the input and return the top 10 most relevant job categories.\n\nJob Title: {{ $json.title }}\nLocation: {{ $json.location }}\n\nAvailable Categories:\nAvailable Categories:\n{{ JSON.stringify($('get_cat_ids_mappings').all().filter(item => item.json[\"Category Name\"]).map(item => ({ name: item.json[\"Category Name\"], id: item.json[\"Term ID\"] }))) }}\n\nInstructions:\n1. Analyze the job title to determine the role type (teacher, assistant, leadership, support staff, etc.)\n2. Match the location to relevant geographic categories\n3. Consider both specific role matches and broader category matches\n4. Prioritize categories that match both role AND location\n5. Include general categories if specific matches are limited\n6. Return minimum 1 category results and max 10 in order of relevance (most relevant first)\n7. there should at least be one category matching\nOutput format (JSON array only, no explanation):\n[\n  {\"name\": \"Category Name 1\", \"id\": 123},\n  {\"name\": \"Category Name 2\", \"id\": 456},\n  {\"name\": \"Category Name 3\", \"id\": 789},\n  {\"name\": \"Category Name 4\", \"id\": 101},\n  {\"name\": \"Category Name 5\", \"id\": 112},\n  {\"name\": \"Category Name 6\", \"id\": 131},\n  {\"name\": \"Category Name 7\", \"id\": 415},\n  {\"name\": \"Category Name 8\", \"id\": 161},\n  {\"name\": \"Category Name 9\", \"id\": 718},\n  {\"name\": \"Category Name 10\", \"id\": 192}\n]"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
+      "position": [
+        1664,
+        -112
+      ],
+      "id": "f055b1f1-7cc7-4e94-9c4c-7aa67d5d8ad5",
+      "name": "category_ids",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "openAiApi": {
+          "id": "5qYrzR0qioEqeRjr",
+          "name": "dated3:11/12/25"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Function node (not Function Item)\nif (items.length === 0) {\n  return [];\n}\n\nconst text = items[0].json.output?.[0]?.content?.[0]?.text || '';\n\nreturn [{\n  json: {\n    extractedText: text\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1968,
+        -96
+      ],
+      "id": "799790fb-4a73-4cc6-aacc-ee2c3cb13c14",
+      "name": "filter"
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.flatMap(item => {\n  try {\n    const parsedArray = JSON.parse(item.json.extractedText);\n    const ids = parsedArray.map(obj => obj.id).join(',');\n    \n    return [\n      {\n        json: {\n          ids: ids,\n          debug: parsedArray\n        }\n      }\n    ];\n  } catch (e) {\n    return [item];\n  }\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2176,
+        -80
+      ],
+      "id": "a32909a0-6ff2-4aad-a531-53285053ad86",
+      "name": "clean json"
+    },
+    {
+      "parameters": {
+        "jsCode": "function escapeXml(unsafe) {\n  return unsafe\n    .replace(/&/g, \"&amp;\")\n    .replace(/</g, \"&lt;\")\n    .replace(/>/g, \"&gt;\")\n    .replace(/\"/g, \"&quot;\")\n    .replace(/'/g, \"&apos;\");\n}\n\nconst title = $input.first().json.inputs[4].json.title;\nconst content = $input.first().json.inputs[4].json.meta.description;\n\n// Transform the content: h3 -> h4 and remove <br> tags between elements\nconst transformedContent = content\n  .replace(/<h3>/g, \"<h4>\")\n  .replace(/<\\/h3>/g, \"</h4>\")\n  .replace(/<br>\\s*/g, \"\");  // Remove <br> tags and any whitespace after them\n\nconst today = new Date().toISOString().slice(2, 10).replace(/-/g, \"\"); // YYMMDD\nconst cleanTitle = title.replace(/[^A-Za-z0-9]/g, \"\").substring(0, 15).toUpperCase();\nconst randomNum = String(Math.floor(Math.random() * 9999)).padStart(4, \"0\");\nconst refCode = `${cleanTitle}-${today}-${randomNum}`.substring(0, 50);\nconst job_type = $input.first().json.inputs[2].json.job_type;\nconst email_address = $input.first().json.inputs[4].json.meta.email;\nconst sal_desc = $input.first().json.inputs[4].json.meta.salary;\nconst borough = $input.first().json.inputs[3].json.debug.searchedFor;\n\n// Escape the transformed content for XML\nconst escapedContent = escapeXml(transformedContent);\n\nconst xml = `<FILE>\n  <ADVERT>\n    <ROOT LOADTYPE=\"A\">\n      <JOB FEEDID=\"TEST\" LIVEDAYS=\"28\" UNIQUEJOBNO=\"${refCode}\"\n       DESCRIPTION=\"${escapedContent}\"\n       TITLE=\"TEST JOB DO NOT APPLY\"\n       REGION=\"Town=${borough}\" POSTCODE=\"M1 3BE\"\n       RATENUIT=\"A\" SALARYDESC=\"${sal_desc}\"\n       INTERNALJOBREF=\"${refCode}\"\n       INDUSTRYLONGNAME=\"TotalJobs.com\"\n       RESPONSEURL=\"https://www.totaljobs.com/\" HIDEFULLPOSTCODE=\"False\" />\n      <POSTINGCOMPANY USERNAME=\"TJTESTneuroOceans\" PASSWORD=\"QvHb04f1\" />\n      <CONTACT PHONE=\"020 4578 2597\" EMAIL=\"${email_address}\" FIRSTNAME=\"Recruitment Team\" />\n      <ADDITIONALJOBTYPE GROUP=\"${job_type}\"/>\n    </ROOT>\n  </ADVERT>\n</FILE>`;\n\nreturn [\n  {\n    json: {\n      myXmlString: xml\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        1232
+      ],
+      "id": "a9597445-ef81-46b8-9021-39b7a9676dee",
+      "name": "tj_test_xml"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://recruiter.totaljobs.com/api/job",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "text/xml"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/xml",
+        "body": "={{ $json.myXmlString }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3552,
+        1232
+      ],
+      "id": "eb3817fa-5e69-460e-868a-3a0b87b5686b",
+      "name": "tj_post",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "gpHUn6ZHn4li6ry5",
+          "name": "tj_test"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1uz0WEAkD90Y5T9dGKIaKdjdoILyyO6IJtGx9SeioVOE",
+          "mode": "list",
+          "cachedResultName": "category_id_mapping",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1uz0WEAkD90Y5T9dGKIaKdjdoILyyO6IJtGx9SeioVOE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1uz0WEAkD90Y5T9dGKIaKdjdoILyyO6IJtGx9SeioVOE/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        -80
+      ],
+      "id": "069776ee-bcba-4565-9780-acc617be0fdb",
+      "name": "get_cat_ids_mappings",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4hHlhXA6e1DqOMap",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1vGhehPuDkBm--WjVsyIpluvGhmDVSUz9I6dol5ER-i8",
+          "mode": "list",
+          "cachedResultName": "position_id_mapping",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vGhehPuDkBm--WjVsyIpluvGhmDVSUz9I6dol5ER-i8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vGhehPuDkBm--WjVsyIpluvGhmDVSUz9I6dol5ER-i8/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1056,
+        128
+      ],
+      "id": "b8bb13f6-76b0-473c-9a2f-568fad534fcc",
+      "name": "get_position_mappings",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4hHlhXA6e1DqOMap",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1408,
+        48
+      ],
+      "id": "01b4480d-955a-4a3b-964a-f71e3059c8c5",
+      "name": "Merge9"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all input items\nconst items = $input.all();\n\nconst positionItem = $input.first().json.position\n\nif (!positionItem ) {\n  throw new Error('Position item not found in inputs');\n}\n\nconst searchPosition = positionItem.toLowerCase().trim();\n\n// Find matching item from Google Sheets data\nconst matchingItem = items.find(item => {\n  // Skip the position item itself\n  if (!item.json.row_number) return false;\n  \n  // Check if Name exists and matches\n  if (item.json.Name) {\n    const name = item.json.Name.toLowerCase().trim();\n    return name === searchPosition;\n  }\n  \n  return false;\n});\n\n// Return the result\nif (matchingItem) {\n  return [{\n    json: {\n      position: positionItem,\n      id: matchingItem.json.ID,\n      matchedName: matchingItem.json.Name\n    }\n  }];\n} else {\n  // No match found\n  return [{\n    json: {\n      position: positionItem,\n      id: null,\n      error: 'No matching position found'\n    }\n  }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1584,
+        64
+      ],
+      "id": "81901216-86aa-4b80-8864-6b952c11f2e8",
+      "name": "find_pos_id"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b2a0388c-6625-4024-b8ee-099fb89682b3",
+              "name": "position",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1056,
+        0
+      ],
+      "id": "2ac80ca9-43ba-46fb-8a5b-c94428e32afa",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2ae42020-eab6-49b0-bda9-f08c65fa1ffe",
+              "name": "position_id",
+              "value": "={{ $json.id }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1584,
+        544
+      ],
+      "id": "9f349ccd-1654-4b86-9859-54c404ac82db",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7993db81-2d65-43ee-8580-1ca49611bd11",
+              "name": "meta.pay_freq",
+              "value": "={{ $json.meta.pay_freq }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1216,
+        768
+      ],
+      "id": "2bc21381-2d78-48dc-9c4a-ab7b0ae8cc6c",
+      "name": "Edit Fields5"
+    },
+    {
+      "parameters": {
+        "jsCode": "const payFreq = $input.item.json.meta.pay_freq;\n\nif (payFreq === 'year') {\n  return {\n    json: {\n      job_type: 'permanent',\n      job_type_id: 45\n    }\n  };\n} else {\n  return {\n    json: {\n      job_type: 'temporary',\n      job_type_id: 44\n    }\n  };\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1488,
+        864
+      ],
+      "id": "b4a26385-9bd9-4b91-acbd-6193dca47cd7",
+      "name": "job_type"
+    },
+    {
+      "parameters": {
+        "url": "https://www.jobsined.co.uk/wp-json/wp/v2/jobs_area?per_page=100&page=1",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        240,
+        672
+      ],
+      "id": "6d947528-6b2d-4427-ba50-b6695772a215",
+      "name": "area_id_struct_pg1",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "IByV7UD8d5ZEsYLn",
+          "name": "Unnamed credential 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://www.jobsined.co.uk/wp-json/wp/v2/jobs_area?per_page=100&page=2",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        176,
+        864
+      ],
+      "id": "1b25c7c4-11ab-418f-a409-6e1fb38f8476",
+      "name": "area_struct_pg2",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "IByV7UD8d5ZEsYLn",
+          "name": "Unnamed credential 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://www.jobsined.co.uk/wp-json/wp/v2/jobs_location?per_page=100",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        496,
+        112
+      ],
+      "id": "695bef43-b014-40c6-888c-116a03a4e871",
+      "name": "loc_id_struct",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "IByV7UD8d5ZEsYLn",
+          "name": "Unnamed credential 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const inputName = $input.first().json.area;\nif (!inputName) {\n  return { area_id: null, debug: 'No name provided' };\n}\n\n// Get all location items from the merge node\nconst areaItems = $('all_area_pgs').all();\n\n// Extract the json property from each item to get the actual location data\nconst locationsData = areaItems.map(item => item.json);\n\n// Find matching location by name\nconst locationTerm = locationsData.find(loc => {\n  const name = loc?.name;\n  if (typeof name !== 'string') return false;\n  \n  return name.trim().toLowerCase() === inputName.trim().toLowerCase();\n});\n\nreturn {\n  area_id: locationTerm ? locationTerm.id : null,\n  debug: {\n    searchedFor: inputName,\n    found: !!locationTerm,\n    foundLocation: locationTerm?.name,\n    foundId: locationTerm?.id,\n    totalLocations: locationsData.length,\n    first10Locations: locationsData.slice(0, 10).map(l => l?.name)\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1072,
+        992
+      ],
+      "id": "33ffb342-8f0b-4216-976f-5dbeed80ae46",
+      "name": "map_area_id"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        816,
+        976
+      ],
+      "id": "7ea660f4-2543-4f88-b6e3-905c5ec29927",
+      "name": "Merge11"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        416,
+        848
+      ],
+      "id": "73b6f11d-df30-4780-8435-fa2ba6ecb4a9",
+      "name": "all_area_pgs"
+    },
+    {
+      "parameters": {
+        "numberInputs": 5
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1968,
+        1088
+      ],
+      "id": "219e766e-e298-4f6b-b3c4-0f3d7d24fd74",
+      "name": "Merge8"
+    },
+    {
+      "parameters": {
+        "jsCode": "const allData = $input.all();\n\nreturn [{\n  json: {\n    inputs: allData,\n    count: allData.length\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        1056
+      ],
+      "id": "d9969f81-48de-41ff-90ff-d165e3fb3bf6",
+      "name": "return 1 output"
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3712,
+        304
+      ],
+      "id": "1779c18a-bd5c-4934-8e8e-a062bae2f07d",
+      "name": "Wait",
+      "webhookId": "6f177c24-8fed-4548-bec8-6a333654cb92"
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        -128
+      ],
+      "id": "760a3a98-5a37-4d22-aac9-b53e2e27fdc7",
+      "name": "Wait1",
+      "webhookId": "52db94bc-7577-454e-a1d6-4fc59fa65b91"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=this is borough in london. it is  {{ $json.borough }}, {{ $json.location }}.\ngive me a postal code of this location. an example of a plymouth postal code is:\nPL1 4AT.\njust output a json with attribute postal_code and then give the postal code. dont output anything else"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        2608,
+        -304
+      ],
+      "id": "2a24098f-b09b-4b61-a730-6eec4e046565",
+      "name": "gen_postal_codes",
+      "credentials": {
+        "openAiApi": {
+          "id": "5qYrzR0qioEqeRjr",
+          "name": "dated3:11/12/25"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6da13a30-907f-450d-b4f8-37365ba7783b",
+              "name": "borough",
+              "value": "={{ $json.area }}",
+              "type": "string"
+            },
+            {
+              "id": "e16e5f29-e13f-4e99-aa70-b34ad1c1db26",
+              "name": "location",
+              "value": "={{ $json.location }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2416,
+        -304
+      ],
+      "id": "2f4a4bd4-a533-4773-ba14-c8757507b504",
+      "name": "Edit Fields6"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2752,
+        -80
+      ],
+      "id": "fe417387-f55b-4b53-86a8-88fb952d2c72",
+      "name": "Merge10"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nfor (const item of $input.all()) {\n  item.json.myNewField = 1;\n}\n\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3328,
+        1248
+      ],
+      "id": "1022b350-3c41-4c00-beca-ecbb9ef905f9",
+      "name": "add post code to tj"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2928,
+        1232
+      ],
+      "id": "e77f7856-6617-4541-9572-97c211dfcd83",
+      "name": "combine tj xml"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the JSON output from the first item\nconst outputData = $input.first().json. output[0]. content[0]. text;\n\n// Clean and parse the JSON to extract postal_code\nconst cleanedText = outputData\n  . replace(/```json\\n?/g, '') \n  .replace(/```/g, '')  \n  .trim();\n\nconst parsedData = JSON.parse(cleanedText);\nconst postal_code = parsedData.postal_code;\n\n// Get the XML string from the second item\nlet xmlString = $input.all()[1].json.myXmlString;\n\n// Replace the postcode in the XML\nif (postal_code) {\n  xmlString = xmlString.replace(\n    /POSTCODE=\"[^\"]*\"/,\n    `POSTCODE=\"${postal_code}\"`\n  );\n}\n\nreturn {\n  json: {\n    myXmlString: xmlString,\n    postal_code: postal_code  // Optional: include for debugging\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3152,
+        1232
+      ],
+      "id": "1495a4a9-41fe-4a78-89e3-15f96b002d4c",
+      "name": "clean tj xml"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9711eac5-a651-4c85-abed-6a8275869447",
+              "name": "=Post on TotalJobs",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3760,
+        1232
+      ],
+      "id": "c91b6df9-0aaa-4ace-ad9f-e56754f41b59",
+      "name": "totaljobs success"
+    }
+  ],
+  "pinData": {
+    "Schedule Trigger": [
+      {
+        "json": {
+          "timestamp": "2025-12-16T16:12:19.710+00:00",
+          "Readable date": "December 16th 2025, 4:12:19 pm",
+          "Readable time": "4:12:19 pm",
+          "Day of week": "Tuesday",
+          "Year": "2025",
+          "Month": "December",
+          "Day of month": "16",
+          "Hour": "16",
+          "Minute": "12",
+          "Second": "19",
+          "Timezone": "Europe/London (UTC+00:00)"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "AI Job Ad Generator": {
+      "main": [
+        [
+          {
+            "node": "rename advert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "read advert info",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "get seasons",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "how to apply formulation wp",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Job Ad Generator",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "consolidate wp content",
+            "type": "main",
+            "index": 2
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "build faj xml": {
+      "main": [
+        [
+          {
+            "node": "format xml",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "convert to bin": {
+      "main": [
+        [
+          {
+            "node": "FTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FTP": {
+      "main": [
+        [
+          {
+            "node": "faj success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "faj success": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "parser for wp": {
+      "main": [
+        [
+          {
+            "node": "Merge6",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "selecting title": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a post1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "how to apply formulation wp": {
+      "main": [
+        [
+          {
+            "node": "consolidate wp content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "consolidate wp content": {
+      "main": [
+        [
+          {
+            "node": "Code in Python (Beta)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "rename advert": {
+      "main": [
+        [
+          {
+            "node": "consolidate wp content",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "prepare data for writing": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Code in Python (Beta)": {
+      "main": [
+        [
+          {
+            "node": "parser for wp",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "loc_id_struct",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge5",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge7",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "get_cat_ids_mappings",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "get_position_mappings",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "area_id_struct_pg1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "area_struct_pg2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge11",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set pay freq": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Edit Fields5",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge8",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "create wp post": {
+      "main": [
+        [
+          {
+            "node": "prepare for seo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Update Yoast SEO": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "prepare for seo": {
+      "main": [
+        [
+          {
+            "node": "Update Yoast SEO",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "prepare data for faj",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "prepare data for faj": {
+      "main": [
+        [
+          {
+            "node": "Merge10",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge3": {
+      "main": [
+        [
+          {
+            "node": "prepare data for writing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "format xml": {
+      "main": [
+        [
+          {
+            "node": "convert to bin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "select 5 posts of today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Create a post1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Facebook Graph API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract useful fields": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "select 5 posts of today": {
+      "main": [
+        [
+          {
+            "node": "extract useful fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge4": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace Me1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "read advert info": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get seasons": {
+      "main": [
+        [
+          {
+            "node": "determine season",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "determine season": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "selecting title",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge5": {
+      "main": [
+        [
+          {
+            "node": "map_loc_id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "map_loc_id": {
+      "main": [
+        [
+          {
+            "node": "Merge6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge6": {
+      "main": [
+        [
+          {
+            "node": "set pay freq",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge7": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "category_ids": {
+      "main": [
+        [
+          {
+            "node": "filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "filter": {
+      "main": [
+        [
+          {
+            "node": "clean json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "clean json": {
+      "main": [
+        [
+          {
+            "node": "Merge8",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "tj_test_xml": {
+      "main": [
+        [
+          {
+            "node": "combine tj xml",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "get_cat_ids_mappings": {
+      "main": [
+        [
+          {
+            "node": "Merge7",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "get_position_mappings": {
+      "main": [
+        [
+          {
+            "node": "Merge9",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge9": {
+      "main": [
+        [
+          {
+            "node": "find_pos_id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Merge9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "find_pos_id": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "Merge8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields5": {
+      "main": [
+        [
+          {
+            "node": "job_type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "job_type": {
+      "main": [
+        [
+          {
+            "node": "Merge8",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "area_id_struct_pg1": {
+      "main": [
+        [
+          {
+            "node": "all_area_pgs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "area_struct_pg2": {
+      "main": [
+        [
+          {
+            "node": "all_area_pgs",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "loc_id_struct": {
+      "main": [
+        [
+          {
+            "node": "Merge5",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "map_area_id": {
+      "main": [
+        [
+          {
+            "node": "Merge8",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Merge11": {
+      "main": [
+        [
+          {
+            "node": "map_area_id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "all_area_pgs": {
+      "main": [
+        [
+          {
+            "node": "Merge11",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge8": {
+      "main": [
+        [
+          {
+            "node": "return 1 output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "return 1 output": {
+      "main": [
+        [
+          {
+            "node": "create wp post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "category_ids",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields6": {
+      "main": [
+        [
+          {
+            "node": "gen_postal_codes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "gen_postal_codes": {
+      "main": [
+        [
+          {
+            "node": "Merge10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge10": {
+      "main": [
+        [
+          {
+            "node": "build faj xml",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "tj_post": {
+      "main": [
+        [
+          {
+            "node": "totaljobs success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "add post code to tj": {
+      "main": [
+        [
+          {
+            "node": "tj_post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "combine tj xml": {
+      "main": [
+        [
+          {
+            "node": "clean tj xml",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "clean tj xml": {
+      "main": [
+        [
+          {
+            "node": "add post code to tj",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "totaljobs success": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "fb7d66d5-b501-4f39-9338-aad5aaa534d8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7f7e56fae72df11756a7fa8e38d6cc41a322e94bfcffeb634aaf82bef5351667"
+  },
+  "id": "T06oIlH6p7WpGlA0",
+  "tags": []
+}
